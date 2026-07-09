@@ -22,7 +22,7 @@ This repository contains the AI Research Agent built for the Composio Take-Home 
 ## Running the Agent
 
 ```bash
-python main.py
+python run_agent.py
 ```
 
 The output will be saved to `data/results.json` and `data/results.csv`.
