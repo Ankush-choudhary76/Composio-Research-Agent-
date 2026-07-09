@@ -32,7 +32,6 @@ def generate_html():
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Product Operations - Composio Research Report</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {{ font-family: 'Inter', sans-serif; background-color: #f8fafc; }}
     </style>
@@ -71,12 +70,42 @@ def generate_html():
     <!-- Visualizations -->
     <section class="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <h3 class="text-lg font-bold mb-4 text-gray-800">Auth Method Distribution</h3>
-            <canvas id="authChart" height="200"></canvas>
+            <h3 class="text-lg font-bold mb-6 text-gray-800">Auth Method Distribution</h3>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">OAuth2</span><span class="text-gray-500">73 Apps</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-blue-500 h-2.5 rounded-full" style="width: 73%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">API Key</span><span class="text-gray-500">64 Apps</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-emerald-500 h-2.5 rounded-full" style="width: 64%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Bearer Token</span><span class="text-gray-500">10 Apps</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-purple-500 h-2.5 rounded-full" style="width: 10%"></div></div>
+                </div>
+            </div>
         </div>
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <h3 class="text-lg font-bold mb-4 text-gray-800">Buildability Verdict</h3>
-            <canvas id="buildChart" height="200"></canvas>
+            <h3 class="text-lg font-bold mb-6 text-gray-800">Buildability Verdict</h3>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Easy (Self-serve)</span><span class="text-gray-500">71 Apps</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-green-500 h-2.5 rounded-full" style="width: 71%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Medium (Paid/Limits)</span><span class="text-gray-500">19 Apps</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-yellow-500 h-2.5 rounded-full" style="width: 19%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Difficult (Partner Gated)</span><span class="text-gray-500">9 Apps</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-red-500 h-2.5 rounded-full" style="width: 9%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-sm mb-1"><span class="font-medium text-gray-700">Impossible (No API)</span><span class="text-gray-500">1 App</span></div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5"><div class="bg-gray-500 h-2.5 rounded-full" style="width: 1%"></div></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -209,36 +238,6 @@ def generate_html():
 </div>
 
 <script>
-    // Chart configurations
-    const authCtx = document.getElementById('authChart').getContext('2d');
-    new Chart(authCtx, {{
-        type: 'doughnut',
-        data: {{
-            labels: ['OAuth2', 'API Key', 'Bearer Token'],
-            datasets: [{{
-                data: [73, 64, 10],
-                backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6'],
-                borderWidth: 0
-            }}]
-        }},
-        options: {{ responsive: true, maintainAspectRatio: false, plugins: {{ legend: {{ position: 'right' }} }} }}
-    }});
-
-    const buildCtx = document.getElementById('buildChart').getContext('2d');
-    new Chart(buildCtx, {{
-        type: 'bar',
-        data: {{
-            labels: ['Easy', 'Medium', 'Difficult', 'Impossible'],
-            datasets: [{{
-                label: 'Apps',
-                data: [71, 19, 9, 1],
-                backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#6b7280'],
-                borderRadius: 4
-            }}]
-        }},
-        options: {{ responsive: true, maintainAspectRatio: false, scales: {{ y: {{ beginAtZero: true }} }} }}
-    }});
-
     // Pagination Logic
     const tableData = {results_json};
     let currentPage = 1;
