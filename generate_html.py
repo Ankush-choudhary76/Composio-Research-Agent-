@@ -10,23 +10,8 @@ def generate_html():
     with open('data/verification.json', 'r') as f:
         verification = json.load(f)
 
-    # Convert results to table rows
-    table_rows = ""
-    for r in results:
-        table_rows += f"""
-        <tr class="border-b border-gray-200 hover:bg-gray-50">
-            <td class="py-3 px-4 font-medium text-gray-900">{r['app_name']}</td>
-            <td class="py-3 px-4 text-gray-500">{r['category']}</td>
-            <td class="py-3 px-4 text-gray-500">{r['auth_method']}</td>
-            <td class="py-3 px-4 text-gray-500">{r['self_serve_or_gated']}</td>
-            <td class="py-3 px-4">
-                <span class="px-2 py-1 text-xs font-semibold rounded-full 
-                {'bg-green-100 text-green-800' if r['buildability_verdict'] == 'Easy' else 'bg-yellow-100 text-yellow-800' if r['buildability_verdict'] == 'Medium' else 'bg-red-100 text-red-800'}">
-                    {r['buildability_verdict']}
-                </span>
-            </td>
-        </tr>
-        """
+    # Results are now passed directly as JSON to JS for pagination
+    results_json = json.dumps(results)
 
     verif_rows = ""
     for v in verification:
@@ -181,9 +166,9 @@ def generate_html():
     <section class="mb-12 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
         <h2 class="text-2xl font-bold mb-4 text-gray-900">Dataset Matrix (100 Apps)</h2>
         <p class="text-sm text-gray-500 mb-4">Complete research findings for the provided list of 100 applications.</p>
-        <div class="overflow-y-auto max-h-[500px] border border-gray-200 rounded-lg">
+        <div class="border border-gray-200 rounded-lg">
             <table class="min-w-full bg-white text-left text-sm">
-                <thead class="bg-gray-100 text-gray-700 sticky top-0 font-semibold z-10 shadow-sm">
+                <thead class="bg-gray-100 text-gray-700 font-semibold shadow-sm">
                     <tr>
                         <th class="py-3 px-4">App Name</th>
                         <th class="py-3 px-4">Category</th>
@@ -192,10 +177,33 @@ def generate_html():
                         <th class="py-3 px-4">Buildability</th>
                     </tr>
                 </thead>
-                <tbody>
-                    {table_rows}
+                <tbody id="tableBody">
+                    <!-- JS renders rows here -->
                 </tbody>
             </table>
+            <div class="bg-gray-50 px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+                <div class="flex-1 flex justify-between sm:hidden">
+                    <button id="prevBtnMobile" class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Previous</button>
+                    <button id="nextBtnMobile" class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">Next</button>
+                </div>
+                <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-sm text-gray-700">
+                            Showing <span class="font-medium" id="pageStart">1</span> to <span class="font-medium" id="pageEnd">10</span> of <span class="font-medium">100</span> results
+                        </p>
+                    </div>
+                    <div>
+                        <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                            <button id="prevBtn" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <span>Previous</span>
+                            </button>
+                            <button id="nextBtn" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                                <span>Next</span>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 </div>
@@ -230,6 +238,57 @@ def generate_html():
         }},
         options: {{ responsive: true, maintainAspectRatio: false, scales: {{ y: {{ beginAtZero: true }} }} }}
     }});
+
+    // Pagination Logic
+    const tableData = {results_json};
+    let currentPage = 1;
+    const rowsPerPage = 10;
+
+    function renderTable() {{
+        const start = (currentPage - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        const paginatedItems = tableData.slice(start, end);
+        
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        
+        paginatedItems.forEach(r => {{
+            const tr = document.createElement('tr');
+            tr.className = "border-b border-gray-200 hover:bg-gray-50";
+            
+            let badgeClass = "bg-green-100 text-green-800";
+            if (r.buildability_verdict === 'Medium') badgeClass = "bg-yellow-100 text-yellow-800";
+            if (r.buildability_verdict === 'Difficult' || r.buildability_verdict === 'Impossible') badgeClass = "bg-red-100 text-red-800";
+
+            tr.innerHTML = `
+                <td class="py-3 px-4 font-medium text-gray-900">${{r.app_name}}</td>
+                <td class="py-3 px-4 text-gray-500">${{r.category}}</td>
+                <td class="py-3 px-4 text-gray-500">${{r.auth_method}}</td>
+                <td class="py-3 px-4 text-gray-500">${{r.self_serve_or_gated}}</td>
+                <td class="py-3 px-4">
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full ${{badgeClass}}">
+                        ${{r.buildability_verdict}}
+                    </span>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        }});
+        
+        document.getElementById('pageStart').innerText = start + 1;
+        document.getElementById('pageEnd').innerText = Math.min(end, tableData.length);
+        
+        document.getElementById('prevBtn').disabled = currentPage === 1;
+        document.getElementById('nextBtn').disabled = end >= tableData.length;
+        document.getElementById('prevBtnMobile').disabled = currentPage === 1;
+        document.getElementById('nextBtnMobile').disabled = end >= tableData.length;
+    }}
+
+    document.getElementById('prevBtn').addEventListener('click', () => {{ if (currentPage > 1) {{ currentPage--; renderTable(); }} }});
+    document.getElementById('nextBtn').addEventListener('click', () => {{ if (currentPage * rowsPerPage < tableData.length) {{ currentPage++; renderTable(); }} }});
+    document.getElementById('prevBtnMobile').addEventListener('click', () => {{ if (currentPage > 1) {{ currentPage--; renderTable(); }} }});
+    document.getElementById('nextBtnMobile').addEventListener('click', () => {{ if (currentPage * rowsPerPage < tableData.length) {{ currentPage++; renderTable(); }} }});
+
+    renderTable();
 </script>
 
 </body>
