@@ -2,7 +2,7 @@ import os
 import json
 from pydantic import BaseModel, Field
 from typing import List, Optional
-from langchain_openai import ChatOpenAI
+from langchain_groq import ChatGroq
 from langchain.prompts import PromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 from duckduckgo_search import DDGS
@@ -31,12 +31,12 @@ class AppResearchResult(BaseModel):
     evidence_urls: List[str] = Field(description="List of every source used")
 
 class ResearchAgent:
-    def __init__(self, openai_api_key=None):
-        api_key = openai_api_key or os.environ.get("OPENAI_API_KEY")
+    def __init__(self, groq_api_key=None):
+        api_key = groq_api_key or os.environ.get("GROQ_API_KEY")
         if not api_key:
-            raise ValueError("OPENAI_API_KEY is required")
+            raise ValueError("GROQ_API_KEY is required")
         
-        self.llm = ChatOpenAI(model="gpt-4o", api_key=api_key, temperature=0)
+        self.llm = ChatGroq(model="llama3-70b-8192", api_key=api_key, temperature=0)
         self.toolset = ComposioToolSet()
         self.parser = JsonOutputParser(pydantic_object=AppResearchResult)
         

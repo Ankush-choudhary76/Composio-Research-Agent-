@@ -1,5 +1,5 @@
 langchain
-langchain-openai
+langchain-groq
 composio-langchain
 composio-core
 duckduckgo-search
