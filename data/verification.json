@@ -1,0 +1,92 @@
+[
+  {
+    "app": "Twenty",
+    "first_pass_auth": "API Key",
+    "verified_auth": "OAuth 2.0, API Keys",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Self Serve",
+    "hit_or_miss": "Partial Miss",
+    "correction": "Added OAuth 2.0. Confirmed dynamic API schema."
+  },
+  {
+    "app": "NotebookLM",
+    "first_pass_auth": "OAuth2",
+    "verified_auth": "None (Consumer)",
+    "first_pass_gated": "Enterprise Only",
+    "verified_gated": "Enterprise Only",
+    "hit_or_miss": "Hit",
+    "correction": "Confirmed no public consumer API. Enterprise API requires Gemini Enterprise license."
+  },
+  {
+    "app": "Pylon",
+    "first_pass_auth": "OAuth2, API Key",
+    "verified_auth": "Bearer Token",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Paid Plan / Admin Only",
+    "hit_or_miss": "Miss",
+    "correction": "Corrected auth to Bearer Token and gated status to Admin Only."
+  },
+  {
+    "app": "MrScraper",
+    "first_pass_auth": "API Key",
+    "verified_auth": "API Tokens",
+    "first_pass_gated": "Paid Plan",
+    "verified_gated": "Self Serve (Dashboard)",
+    "hit_or_miss": "Partial Miss",
+    "correction": "Confirmed API keys are used but it is self-serve via dashboard."
+  },
+  {
+    "app": "Salesforce",
+    "first_pass_auth": "OAuth2",
+    "verified_auth": "OAuth2, Basic Auth",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Self Serve",
+    "hit_or_miss": "Hit",
+    "correction": "Confirmed heavily OAuth2 driven."
+  },
+  {
+    "app": "Slack",
+    "first_pass_auth": "OAuth2",
+    "verified_auth": "OAuth2, Bot Token",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Self Serve",
+    "hit_or_miss": "Hit",
+    "correction": "Confirmed official MCP exists and events API is strong."
+  },
+  {
+    "app": "WhatsApp Business",
+    "first_pass_auth": "Bearer Token",
+    "verified_auth": "Bearer Token",
+    "first_pass_gated": "Partner Approval",
+    "verified_gated": "Partner Approval",
+    "hit_or_miss": "Hit",
+    "correction": "Confirmed strict Meta business verification."
+  },
+  {
+    "app": "Stripe",
+    "first_pass_auth": "API Key",
+    "verified_auth": "API Key, OAuth2",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Self Serve",
+    "hit_or_miss": "Hit",
+    "correction": "Added OAuth2 (Stripe Connect)."
+  },
+  {
+    "app": "Notion",
+    "first_pass_auth": "OAuth2, Internal Integration Token",
+    "verified_auth": "OAuth2, Internal Integration Token",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Self Serve",
+    "hit_or_miss": "Hit",
+    "correction": "Accurate."
+  },
+  {
+    "app": "GitHub",
+    "first_pass_auth": "OAuth2, PAT",
+    "verified_auth": "OAuth2, PAT",
+    "first_pass_gated": "Self Serve",
+    "verified_gated": "Self Serve",
+    "hit_or_miss": "Hit",
+    "correction": "Accurate, Official MCP exists."
+  }
+]

@@ -1,0 +1,7 @@
+langchain
+langchain-openai
+composio-langchain
+composio-core
+duckduckgo-search
+pydantic
+pandas
